@@ -3,12 +3,8 @@ const Category = require('../models/categoryModel');
 module.exports = {
   async index(req, res) {
     const categories = await Category.getAll();
-    res.render('category/form', { categories:null });
+    res.render('category/form', { category:null });
   },
-  async createForm(req, res) {
-      const categories = await Category.getAll();
-      res.render('category/form', { categories:null});
-    },
   async create(req, res) {
     await Category.create(req.body.name);
     res.redirect('/category');
